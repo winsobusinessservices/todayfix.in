@@ -1,0 +1,81 @@
+server:
+  port: 8080
+
+#database connections
+spring:
+  application:
+    name: Authentication
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:3306/today_fix}
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:test}
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        #        dialect: org.hibernate.dialect.MySQL8Dialect
+        format_sql: true
+    show-sql: false
+  security:
+    oauth2:
+      client:
+        registration:
+          google:
+            client-id: ${GOOGLE_CLIENT_ID:test-client-id}
+            client-secret: ${GOOGLE_CLIENT_SECRET:test-client-secret}
+            #/login/oauth2/code/google
+            scope:
+              - email
+              - profile
+              - openid
+          github:
+            client-id: ${GITHUB_CLIENT_ID:test-client-id}
+            client-secret: ${GITHUB_CLIENT_SECRET:test-client-secret}
+            redirect-uri: http://localhost:8080/login/oauth2/code/github
+            #/login/oauth2/code/github
+            scope:
+              - user:email
+              - read:user
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 10MB
+
+logging:
+  level:
+    org:
+      springframework:
+        security: DEBUG
+
+security:
+  jwt:
+    secret: ${JWT_SECRET:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef}
+    issuer: dev.mukesh
+    access-ttl-seconds: 600
+    refresh-ttl-seconds: 86400
+    refresh-token-cookie-name: refreshToken
+    cookie-secure: false
+    cookie-http-only: true
+    cookie-same-site: lax
+    cookie-domain: localhost
+
+app:
+  cors:
+    frontend_url: ${FRONTEND_URL:http://localhost:5173,http://localhost:5174,http://localhost:3000}
+  auth:
+    frontend:
+      success-redirect: http://localhost:5173/auth/success
+      failure-redirect: http://localhost:5173/auth/fail
+
+aws:
+  accessKey: ${ACCESS_KEY:access-key}
+  secretKey: ${SECRET_KEY:secret-key}
+  s3:
+    bucket: s3-bucket-example-13
+    region: us-east-1
+
+file:
+  upload_dir: todayfix.in/uploads
+  
