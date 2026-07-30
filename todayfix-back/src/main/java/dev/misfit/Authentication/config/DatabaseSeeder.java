@@ -24,6 +24,7 @@ public class DatabaseSeeder implements CommandLineRunner {
                     .password(passwordEncoder.encode("test123"))
                     .roles(Roles.ADMIN)
                     .provider(Provider.LOCAL)
+                    .enable(true)
                     .build();
             userRepository.save(adminUser);
             System.out.println(">>> Seeded default admin user (Email: admin@Todayfix.in, Password: test123)");
