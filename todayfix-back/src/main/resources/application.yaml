@@ -78,3 +78,4 @@ aws:
 
 file:
   upload_dir: ${UPLOAD_PATH:/uploads}
+  upload_url: ${UPLOAD_URL:http://localhost:8080}

@@ -43,7 +43,7 @@ export const tokenStorage = {
 // ── Axios instance ──────────────────────────────────────────────────────────
 // All paths go directly to Spring Boot backend on :8080
 export const authClient = axios.create({
-  baseURL: "http://localhost:8080",
+  baseURL: "/api",
   withCredentials: true, // Required: sends/receives the HttpOnly refreshToken cookie
   // headers: { 'Content-Type': 'application/json' },
 });

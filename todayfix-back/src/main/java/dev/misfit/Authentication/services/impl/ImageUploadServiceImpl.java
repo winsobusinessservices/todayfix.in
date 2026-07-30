@@ -18,9 +18,14 @@ import java.util.Objects;
 public class ImageUploadServiceImpl implements ImageUploadService {
 
     private final Path filePath;
+    private final String uploadUrl;
 
-    public ImageUploadServiceImpl(@Value("${file.upload_dir}") String uploadDir) {
+    public ImageUploadServiceImpl(
+            @Value("${file.upload_dir}") String uploadDir,
+            @Value("${file.upload_url}") String uploadUrl
+    ) {
         this.filePath = Paths.get(System.getProperty("user.dir")).resolve(uploadDir);
+        this.uploadUrl = uploadUrl;
         init();
     }
 
@@ -49,7 +54,7 @@ public class ImageUploadServiceImpl implements ImageUploadService {
             // Save the file (Overwrite if a file with the same name exists)
             Files.copy(file.getInputStream(), targetLocation, StandardCopyOption.REPLACE_EXISTING);
 
-            return "http://localhost:8080/file/" + fileName;
+            return uploadUrl + "/file/" + fileName;
         } catch (IOException e) {
             throw new RuntimeException("Could not store file " + fileName + ". Please try again!", e);
         }

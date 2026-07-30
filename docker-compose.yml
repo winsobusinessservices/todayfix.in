@@ -13,6 +13,7 @@ services:
       DB_PASSWORD: test
       JWT_SECRET: 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
       FRONTEND_URL: http://localhost:3000,https://todayfix.in
+      UPLOAD_URL: https://todayfix.in/api
     volumes:
       - upload-data:/uploads
 

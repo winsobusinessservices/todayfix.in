@@ -1,6 +1,8 @@
 package dev.misfit.Authentication.config;
 
 import dev.misfit.Authentication.entities.User;
+import dev.misfit.Authentication.entities.enums.Provider;
+import dev.misfit.Authentication.entities.enums.Roles;
 import dev.misfit.Authentication.repositories.UserRepository;
 import lombok.AllArgsConstructor;
 import org.springframework.boot.CommandLineRunner;
@@ -20,9 +22,11 @@ public class DatabaseSeeder implements CommandLineRunner {
                     .name("admin")
                     .email("admin@Todayfix.in")
                     .password(passwordEncoder.encode("test123"))
+                    .roles(Roles.ADMIN)
+                    .provider(Provider.LOCAL)
                     .build();
             userRepository.save(adminUser);
-            System.out.println(">>> Seeded default admin user (Email: admin@urbaniabangalore.in, Password: admin123)");
+            System.out.println(">>> Seeded default admin user (Email: admin@Todayfix.in, Password: test123)");
         }
     }
 }
