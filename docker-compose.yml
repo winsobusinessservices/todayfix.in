@@ -12,7 +12,7 @@ services:
       DB_USERNAME: root
       DB_PASSWORD: test
       JWT_SECRET: 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
-      FRONTEND_URL: http://localhost:3000
+      FRONTEND_URL: http://localhost:3000,https://todayfix.in
     volumes:
       - upload-data:/uploads
 
