@@ -77,4 +77,4 @@ aws:
     region: us-east-1
 
 file:
-  upload_dir: /todayfix.in/uploads
+  upload_dir: ${UPLOAD_PATH:/uploads}
